@@ -1,10 +1,10 @@
 apiVersion: qlik.com/v1
 kind: HelmChart
 metadata:
-  name: {{template-agent}}
+  name: tiny-agent
 chartHome: ../chart
-chartName: {{template-agent}}
-releaseName: {{template-agent}}
+chartName: tiny-agent
+releaseName: tiny-agent
 releaseNamespace: $(NAMESPACE)
 newChartVersion: $(VERSION)
 values:

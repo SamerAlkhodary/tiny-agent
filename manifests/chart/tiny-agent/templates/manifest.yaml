@@ -1,0 +1,76 @@
+{{- template "common.configmap" (list . "tiny-agent.configmap") -}}
+{{- define "tiny-agent.configmap" -}}
+{{- end }}
+
+---
+{{ template "common.secret" (list . "tiny-agent.secret") -}}
+{{- define "tiny-agent.secret" -}}
+{{- end }}
+---
+
+{{ template "common.serviceaccount" (list . "tiny-agent.serviceaccount" ) -}}
+{{- define "tiny-agent.serviceaccount" -}}
+{{- end }}
+
+---
+{{ template "common.networkpolicy" (list . "tiny-agent.networkpolicy") -}}
+{{- define "tiny-agent.networkpolicy" -}}
+{{- end }}
+
+---
+{{ template "common.sealedsecret" (list . "tiny-agent.sealedsecret") -}}
+{{- define "tiny-agent.sealedsecret" -}}
+{{- end }}
+
+---
+
+{{ template "common.service" (list . "tiny-agent.service") -}}
+{{- define "tiny-agent.service" -}}
+{{- end }}
+
+---
+{{ template "common.deployment" (list . "tiny-agent.deployment") -}}
+{{- define "tiny-agent.deployment" -}}
+metadata:
+  name: {{ template "common.fullname" . }}
+  labels:
+    qlik.encryption: "true"
+  annotations:
+    qlik.encryption.service: '{ "serviceS2SName": "tiny-agent", "serviceDisplayName": "tiny-agent", "serviceEncryptionContext": "tiny-agent" }'
+spec:
+  template:
+    spec:
+      containers:
+        -
+{{ include "common.container" (list (set . "container" .Values.deployment.container) "tiny-agent.deployment.container") | indent 8 }}
+{{- end }}
+
+
+{{- define "tiny-agent.deployment.container" -}}
+livenessProbe:
+  httpGet:
+    path: /health
+    port: http
+readinessProbe:
+  httpGet:
+    path: /ready
+    port: http
+ports:
+  - name: http
+    containerPort: {{ .Values.service.port }}
+    protocol: TCP
+{{- end }}
+---
+{{ template "common.keyrequest" (list . "tiny-agent.keyrequest") -}}
+{{- define "tiny-agent.keyrequest" -}}
+{{- end }}
+
+---
+{{ template "common.keyssecret" (list . "tiny-agent.keyssecret") -}}
+{{- define "tiny-agent.keyssecret" -}}
+{{- end }}
+
+---
+{{ template "common.hpa" (list . "tiny-agent.hpa") -}}
+{{- define "tiny-agent.hpa" -}}
+{{- end }}
